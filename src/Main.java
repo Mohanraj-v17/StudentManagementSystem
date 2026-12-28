@@ -33,7 +33,7 @@ public class Main {
         StudentManager manager = new StudentManager();
         manager.addStudent(student);
         manager.viewStudents();
-        // System.out.print("Enter Student ID to update: ");
+        System.out.print("Enter Student ID to update: ");
         int updateId = sc.nextInt();
 
         System.out.print("Enter new marks: ");
@@ -51,6 +51,8 @@ public class Main {
         int searchId = sc.nextInt();
 
         manager.searchStudent(searchId);
+        manager.viewStudents();
+
 
     }
 

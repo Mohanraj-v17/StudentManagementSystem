@@ -1,0 +1,4 @@
+101,Mohan,21,IT,mohan@gmail.com,90.5
+102,Raj,22,CSE,raj@gmail.com,88.9
+103,Kumar,22,ECE,kumar@gmail.com,90.0
+104,Indhu,24,Mech,indhu@gmail.com,90.0
