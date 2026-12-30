@@ -1,79 +1,152 @@
 package model;
 
+import java.time.LocalDate;
+
 public class Student {
 
     private int studentId;
     private String name;
     private int age;
+    private LocalDate dob;
     private String department;
     private String email;
+    private String phoneNumber;
     private double marks;
 
-    public Student(int studentId, String name, int age,  String department, String email, double marks){
+    // Constructor
+    public Student(int studentId, String name, int age, LocalDate dob,
+            String department, String email, String phoneNumber, double marks) {
 
         this.studentId = studentId;
-        this.name = name;
-        this.age = age;
-        this.department = department;
-        this.email = email;
-        this.marks = marks;
 
-        
+        if (!setName(name)) {
+            throw new IllegalArgumentException(
+                    "Invalid name! Only letters are allowed.");
+        }
+
+        if (age <= 0 || age > 100) {
+            throw new IllegalArgumentException(
+                    "Invalid age! Enter age between 1 and 100.");
+        }
+        this.age = age;
+
+        if (!setDob(dob)) {
+            throw new IllegalArgumentException(
+                    "Invalid DOB! Future dates are not allowed.");
+        }
+
+        if (!setDepartment(department)) {
+            throw new IllegalArgumentException(
+                    "Invalid department! Only letters are allowed.");
+        }
+
+        if (!setEmail(email)) {
+            throw new IllegalArgumentException("Invalid email format!");
+        }
+
+        if (!setPhoneNumber(phoneNumber)) {
+            throw new IllegalArgumentException(
+                    "Invalid phone number! Enter 10 digits starting with 6-9.");
+        }
+
+        if (marks < 0 || marks > 100) {
+            throw new IllegalArgumentException(
+                    "Invalid marks! Enter marks between 0 and 100.");
+        }
+        this.marks = marks;
     }
 
     // Getters
-
     public int getStudentId() {
-    return studentId;
+        return studentId;
     }
 
     public String getName() {
-    return name;
+        return name;
     }
 
     public int getAge() {
-    return age;
+        return age;
+    }
+
+    public LocalDate getDob() {
+        return dob;
     }
 
     public String getDepartment() {
-    return department;
+        return department;
     }
 
     public String getEmail() {
-    return email;
+        return email;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
     }
 
     public double getMarks() {
-    return marks;
+        return marks;
     }
 
     // Setters
-
-    public void setName(String name) {
-    this.name = name;
+    public boolean setName(String name) {
+        if (name != null && name.matches("[a-zA-Z ]+")) {
+            this.name = name;
+            return true;
+        }
+        return false;
     }
 
     public void setAge(int age) {
-
-    if (age > 0 && age <= 100) {
-        this.age = age;
-    } else {
-        System.out.println("Invalid age");
-    }
-}
-
-    public void setDepartment(String department) {
-    this.department = department;
+        if (age > 0 && age <= 100) {
+            this.age = age;
+        } else {
+            System.out.println(
+                    "Invalid age! Enter age between 1 and 100.");
+        }
     }
 
-    public void setEmail(String email) {
-    this.email = email;
+    public boolean setDob(LocalDate dob) {
+        if (dob != null && !dob.isAfter(LocalDate.now())) {
+            this.dob = dob;
+            return true;
+        }
+        return false;
+    }
+
+    public boolean setDepartment(String department) {
+        if (department != null && department.matches("[a-zA-Z ]+")) {
+            this.department = department;
+            return true;
+        }
+        return false;
+    }
+
+    public boolean setEmail(String email) {
+        if (email != null &&
+                email.matches("[a-z][a-z0-9]*@[a-z]+\\.[a-z]{2,}")) {
+            this.email = email;
+            return true;
+        }
+        return false;
+    }
+
+    public boolean setPhoneNumber(String phoneNumber) {
+        if (phoneNumber != null &&
+                phoneNumber.matches("[6-9][0-9]{9}")) {
+            this.phoneNumber = phoneNumber;
+            return true;
+        }
+        return false;
     }
 
     public void setMarks(double marks) {
-    this.marks = marks;
+        if (marks >= 0 && marks <= 100) {
+            this.marks = marks;
+        } else {
+            System.out.println(
+                    "Invalid marks! Enter marks between 0 and 100.");
+        }
     }
-
-    }
-
-
+}

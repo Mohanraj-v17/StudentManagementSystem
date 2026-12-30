@@ -1,4 +1,6 @@
-101,Mohan,21,IT,mohan@gmail.com,90.5
-102,Raj,22,CSE,raj@gmail.com,88.9
-103,Kumar,22,ECE,kumar@gmail.com,90.0
-104,Indhu,24,Mech,indhu@gmail.com,90.0
+101,mohan,22,2004-06-15,IT,mohan546@gmail.com,9876543210,98.0
+102,Raj,22,2003-08-20,CSE,raj@gmail.com,9876543211,88.9
+103,Kumar,22,2003-11-10,ECE,kumar@gmail.com,9876543212,90.0
+104,Indhu,24,2001-06-25,Mech,indhu@gmail.com,9876543213,90.0
+105,misox,21,2004-02-14,ECE,misox@gmail.com,9876543214,99.0
+106,Mohan,21,2004-09-18,Information Technology,mohan123@gmail.com,9876543215,90.0

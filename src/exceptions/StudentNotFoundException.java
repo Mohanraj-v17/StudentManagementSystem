@@ -1,5 +1,9 @@
 package exceptions;
 
-public class StudentNotFoundException {
+public class StudentNotFoundException extends Exception {
     
+    public StudentNotFoundException(String message){
+           super(message);
+    }
+
 }
