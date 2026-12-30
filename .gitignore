@@ -1,3 +1,13 @@
-out/
+# Compiled Java files
 *.class
+
+# Build output
+out/
+
+# IDE files
 .vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

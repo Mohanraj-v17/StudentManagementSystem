@@ -4,3 +4,4 @@
 104,Indhu,24,2001-06-25,Mech,indhu@gmail.com,9876543213,90.0
 105,misox,21,2004-02-14,ECE,misox@gmail.com,9876543214,99.0
 106,Mohan,21,2004-09-18,Information Technology,mohan123@gmail.com,9876543215,90.0
+107,Mozhi,21,2005-01-13,ECE,mozhi@gmail.com,9025564089,95.0

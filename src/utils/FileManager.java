@@ -15,10 +15,8 @@ public class FileManager {
     // Save one student
     public void saveStudent(Student student) {
 
-        try {
-
-            FileWriter fileWriter = new FileWriter("data/students.txt", true);
-            BufferedWriter writer = new BufferedWriter(fileWriter);
+        try (BufferedWriter writer = new BufferedWriter(
+        new FileWriter("data/students.txt", true))) {
 
             writer.write(
                     student.getStudentId() + "," +
@@ -31,7 +29,7 @@ public class FileManager {
                             student.getMarks());
 
             writer.newLine();
-            writer.close();
+            
 
         } catch (IOException e) {
             System.out.println("Error saving student: " + e.getMessage());
@@ -41,10 +39,8 @@ public class FileManager {
     // Save all students
     public void saveAllStudents(ArrayList<Student> students) {
 
-        try {
-
-            FileWriter fileWriter = new FileWriter("data/students.txt");
-            BufferedWriter writer = new BufferedWriter(fileWriter);
+        try (BufferedWriter writer = new BufferedWriter(
+        new FileWriter("data/students.txt"))) {
 
             for (Student student : students) {
 
@@ -61,7 +57,7 @@ public class FileManager {
                 writer.newLine();
             }
 
-            writer.close();
+         
 
         } catch (IOException e) {
             System.out.println("Error saving students: " + e.getMessage());
@@ -73,10 +69,8 @@ public class FileManager {
 
         ArrayList<Student> students = new ArrayList<>();
 
-        try {
-
-            FileReader fileReader = new FileReader("data/students.txt");
-            BufferedReader reader = new BufferedReader(fileReader);
+        try (BufferedReader reader = new BufferedReader(
+        new FileReader("data/students.txt"))) {
 
             String line;
 
@@ -137,7 +131,7 @@ public class FileManager {
                 }
             } 
 
-            reader.close();
+            
 
         } catch (IOException e) {
             System.out.println("Error loading students: " + e.getMessage());
